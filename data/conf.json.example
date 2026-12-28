@@ -1,0 +1,21 @@
+{
+    "automated_annotations_path": "./clinpgx-data/automated_annotations/automated_annotations.tsv",
+    "chemicals_path": "./clinpgx-data/chemicals/chemicals.tsv",
+    "summary_annotations_alleles_path": "./clinpgx-data/summaryAnnotations/summary_ann_alleles.tsv",
+    "summary_annotations_evidence_path": "./clinpgx-data/summaryAnnotations/summary_ann_evidence.tsv",
+    "summary_annotations_history_path": "./clinpgx-data/summaryAnnotations/summary_ann_history.tsv",
+    "summary_annotations_path": "./clinpgx-data/summaryAnnotations/summary_annotations.tsv",
+    "clinical_variants_path": "./clinpgx-data/clinicalVariants/clinicalVariants.tsv",
+    "drug_labels_by_gene_path": "./clinpgx-data/drugLabels/drugLabels.byGene.tsv",
+    "drug_labels_path": "./clinpgx-data/drugLabels/drugLabels.tsv",
+    "drugs_path": "./clinpgx-data/drugs/drugs.tsv",
+    "genes_path": "./clinpgx-data/genes/genes.tsv",
+    "occurrences_path": "./clinpgx-data/occurrences/occurrences.tsv",
+    "phenotypes_path": "./clinpgx-data/phenotypes/phenotypes.tsv",
+    "relationships_path": "./clinpgx-data/relationships/relationships.tsv",
+    "study_parameters_path": "./clinpgx-data/variantAnnotations/study_parameters.tsv",
+    "variants_drugs_annotations_path": "./clinpgx-data/variantAnnotations/var_drug_ann.tsv",
+    "variants_fa_annotations_path": "./clinpgx-data/variantAnnotations/var_fa_ann.tsv",
+    "variants_phenotypes_annotations_path": "./clinpgx-data/variantAnnotations/var_pheno_ann.tsv",
+    "variants_path": "./clinpgx-data/variants/variants.tsv"
+}

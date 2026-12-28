@@ -7,7 +7,7 @@ __author__ = "Pierre Monnin"
 
 
 class ClinicalVariantsImporter(BaseImporter):
-    def import_data(self, chemicals_path):
+    def import_data(self, clinical_variants_path):
         print("Importing Clinical Variants")
 
         cursor = self.db_connection.cursor()
@@ -60,7 +60,7 @@ class ClinicalVariantsImporter(BaseImporter):
                            'FOREIGN KEY (clinical_variant_id) REFERENCES clinical_variants (clinical_variant_id) ON DELETE CASCADE'
                            ')')
 
-            tsvin = TSVParser(chemicals_path,
+            tsvin = TSVParser(clinical_variants_path,
                               [
                                   {
                                       'index': 0,

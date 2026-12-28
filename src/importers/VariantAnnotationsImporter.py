@@ -415,7 +415,7 @@ class VariantAnnotationsImporter(BaseImporter):
 
         except sqlite3.Error as e:
             logging.critical("An error occurred while importing variant phenotype annotations: " + str(e))
-            print("A critical error occurred during Variant Phenotype Annoations import. See logfile for details.")
+            print("A critical error occurred during Variant Phenotype Annotations import. See logfile for details.")
 
         self.db_connection.commit()
         cursor.close()
@@ -669,7 +669,7 @@ class VariantAnnotationsImporter(BaseImporter):
 
         except sqlite3.Error as e:
             logging.critical("An error occurred while importing variant drug annotations: " + str(e))
-            print("A critical error occurred during Relationships import. See logfile for details.")
+            print("A critical error occurred during Variant Drug Annotations import. See logfile for details.")
 
         self.db_connection.commit()
         cursor.close()

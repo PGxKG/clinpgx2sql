@@ -21,7 +21,7 @@ def main():
     # Parsing command line parameters and necessary configuration
     parser = argparse.ArgumentParser(prog="clinpgx2sql", description="Transform the ClinPGx TSV files into a SQL database")
     parser.add_argument("--basedir", help="Base directory for the paths in the JSON configuration file", required=True)
-    parser.add_argument("--configuration", help="JSON file containing the paths to the input files from PharmGKB",
+    parser.add_argument("--configuration", help="JSON file containing the paths to the input files from ClinPGx",
                         required=True)
     parser.add_argument("--database", help="Path to the output SQLite database", required=True)
     parser.add_argument("--logfile", help="Path to the output logfile", required=True)

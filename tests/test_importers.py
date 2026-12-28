@@ -1,7 +1,11 @@
 import contextlib
 import io
+import json
+import logging
 import os
 import sqlite3
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -10,6 +14,8 @@ from importers.VariantAnnotationsImporter import VariantAnnotationsImporter
 
 __author__ = "Pierre Monnin"
 
+MAIN_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "main.py")
+
 
 class ImportersTest(unittest.TestCase):
     def setUp(self):
@@ -17,6 +23,10 @@ class ImportersTest(unittest.TestCase):
         self.addCleanup(temporary_directory.cleanup)
         self.directory = temporary_directory.name
         self.database = os.path.join(self.directory, "test.db")
+
+        # Expected errors are not displayed when running the tests
+        logging.disable(logging.CRITICAL)
+        self.addCleanup(logging.disable, logging.NOTSET)
 
     def write_tsv(self, name, rows):
         path = os.path.join(self.directory, name)
@@ -79,6 +89,36 @@ class ImportersTest(unittest.TestCase):
         for table in ["var_pheno_annotations_drugs", "var_drug_annotations_drugs", "var_fa_annotations_drugs"]:
             with self.subTest(table=table):
                 self.assertEqual([("Ace Inhibitors, Plain",)], self.query("SELECT drug FROM " + table))
+
+    def test_critical_error_is_raised(self):
+        # The chemicals, drugs and phenotypes tables have not been imported
+        path = self.write_tsv("clinicalVariants.tsv", [["header"] * 6])
+
+        with self.assertRaises(sqlite3.Error):
+            self.run_import(ClinicalVariantsImporter, path)
+
+    def test_main_exits_with_error_on_critical_error(self):
+        with open(self.database, 'w', encoding='utf-8') as file:
+            file.write("This file is not a SQLite database. " * 100)
+
+        # All paths lead to the same file as the first importer must stop the program
+        self.write_tsv("empty.tsv", [["header"]])
+        with open(os.path.join(os.path.dirname(MAIN_PATH), "..", "data", "conf.json.example"), encoding='utf-8') as file:
+            configuration = {field: "empty.tsv" for field in json.load(file)}
+        configuration_path = os.path.join(self.directory, "conf.json")
+        with open(configuration_path, 'w', encoding='utf-8') as file:
+            json.dump(configuration, file)
+
+        logfile = os.path.join(self.directory, "test.log")
+        result = subprocess.run([sys.executable, MAIN_PATH, "--basedir", self.directory, "--configuration",
+                                 configuration_path, "--database", self.database, "--logfile", logfile],
+                                capture_output=True, text=True)
+
+        self.assertEqual(1, result.returncode)
+        self.assertIn("Import aborted", result.stderr)
+        self.assertNotIn("Importing Chemicals", result.stdout)
+        with open(logfile, encoding='utf-8') as file:
+            self.assertIn("[CRITICAL]", file.read())
 
 
 if __name__ == '__main__':

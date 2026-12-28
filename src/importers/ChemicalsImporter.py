@@ -261,6 +261,7 @@ class ChemicalsImporter(BaseImporter):
         except sqlite3.Error as e:
             logging.critical("An error occurred while importing chemicals: " + str(e))
             print("A critical error occurred during Chemicals import. See logfile for details.")
+            raise
 
         self.db_connection.commit()
         cursor.close()

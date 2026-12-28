@@ -1,5 +1,7 @@
 import argparse
 import json
+import sqlite3
+import sys
 
 from importers.AutomatedAnnotationsImporter import AutomatedAnnotationsImporter
 from importers.ChemicalsImporter import *
@@ -126,4 +128,8 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except sqlite3.Error as e:
+        print("Import aborted, the output database is incomplete: " + str(e), file=sys.stderr)
+        sys.exit(1)

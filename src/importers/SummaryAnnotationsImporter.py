@@ -229,6 +229,7 @@ class SummaryAnnotationsImporter(BaseImporter):
         except sqlite3.Error as e:
             logging.critical("An error occurred while importing summary annotations: " + str(e))
             print("A critical error occurred during Summary Annotations import. See logfile for details.")
+            raise
 
         self.db_connection.commit()
         cursor.close()
@@ -281,6 +282,7 @@ class SummaryAnnotationsImporter(BaseImporter):
         except sqlite3.Error as e:
             logging.critical("An error occurred while importing summary annotations alleles: " + str(e))
             print("A critical error occurred during Summary Annotations Alleles import. See logfile for details.")
+            raise
 
         self.db_connection.commit()
         cursor.close()
@@ -335,6 +337,7 @@ class SummaryAnnotationsImporter(BaseImporter):
         except sqlite3.Error as e:
             logging.critical("An error occurred while importing summary annotations evidence: " + str(e))
             print("A critical error occurred during Summary Annotations Evidence import. See logfile for details.")
+            raise
 
         self.db_connection.commit()
         cursor.close()
@@ -385,6 +388,7 @@ class SummaryAnnotationsImporter(BaseImporter):
         except sqlite3.Error as e:
             logging.critical("An error occurred while importing summary annotations history: " + str(e))
             print("A critical error occurred during Summary Annotations History import. See logfile for details.")
+            raise
 
         self.db_connection.commit()
         cursor.close()

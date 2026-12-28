@@ -174,6 +174,7 @@ class ClinicalVariantsImporter(BaseImporter):
         except sqlite3.Error as e:
             logging.critical("An error occurred while importing clinical variants: " + str(e))
             print("A critical error occurred during Clinical Variants import. See logfile for details.")
+            raise
 
         self.db_connection.commit()
         cursor.close()

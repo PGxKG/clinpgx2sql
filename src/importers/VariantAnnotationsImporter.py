@@ -62,7 +62,6 @@ class VariantAnnotationsImporter(BaseImporter):
                                   {
                                       'index': 2,
                                       'separator': ', ',
-                                      'quote_mandatory': False,
                                       'pattern': 'No blank char'
                                   }
                               ])
@@ -221,37 +220,31 @@ class VariantAnnotationsImporter(BaseImporter):
                                   {
                                       'index': 1,
                                       'separator': ', ',
-                                      'quote_mandatory': False,
                                       'pattern': 'No blank char'
                                   },
                                   {
                                       'index': 2,
                                       'separator': ', ',
-                                      'quote_mandatory': False,
                                       'pattern': 'No blank char'
                                   },
                                   {
                                       'index': 3,
                                       'separator': ', ',
-                                      'quote_mandatory': False,
                                       'pattern': 'No blank char'
                                   },
                                   {
                                       'index': 5,
                                       'separator': ', ',
-                                      'quote_mandatory': False,
                                       'pattern': 'No blank char'
                                   },
                                   {
                                       'index': 16,
                                       'separator': ', ',
-                                      'quote_mandatory': False,
                                       'pattern': 'Source:ID'
                                   },
                                   {
                                       'index': 21,
                                       'separator': ', ',
-                                      'quote_mandatory': False,
                                       'pattern': 'Source:ID'
                                   }
                               ])
@@ -503,31 +496,26 @@ class VariantAnnotationsImporter(BaseImporter):
                                   {
                                       'index': 1,
                                       'separator': ', ',
-                                      'quote_mandatory': False,
                                       'pattern': 'No blank char'
                                   },
                                   {
                                       'index': 2,
                                       'separator': ', ',
-                                      'quote_mandatory': False,
                                       'pattern': 'No blank char'
                                   },
                                   {
                                       'index': 3,
                                       'separator': ', ',
-                                      'quote_mandatory': False,
                                       'pattern': 'No blank char'
                                   },
                                   {
                                       'index': 5,
                                       'separator': ', ',
-                                      'quote_mandatory': False,
                                       'pattern': 'No blank char'
                                   },
                                   {
                                       'index': 18,
                                       'separator': ', ',
-                                      'quote_mandatory': False,
                                       'pattern': 'Source:ID'
                                   }
                               ])
@@ -748,25 +736,21 @@ class VariantAnnotationsImporter(BaseImporter):
                                   {
                                       'index': 1,
                                       'separator': ', ',
-                                      'quote_mandatory': False,
                                       'pattern': 'No blank char'
                                   },
                                   {
                                       'index': 2,
                                       'separator': ', ',
-                                      'quote_mandatory': False,
                                       'pattern': 'No blank char'
                                   },
                                   {
                                       'index': 3,
                                       'separator': ', ',
-                                      'quote_mandatory': False,
                                       'pattern': 'No blank char'
                                   },
                                   {
                                       'index': 5,
                                       'separator': ', ',
-                                      'quote_mandatory': False,
                                       'pattern': 'No blank char'
                                   }
                               ])

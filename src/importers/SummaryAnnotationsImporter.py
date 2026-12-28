@@ -86,31 +86,26 @@ class SummaryAnnotationsImporter(BaseImporter):
                 {
                     'index': 1,
                     'separator': ', ',
-                    'quote_mandatory': False,
                     'pattern': 'No blank char'
                 },
                 {
                     'index': 2,
                     'separator': ';',
-                    'quote_mandatory': False,
                     'pattern': 'No blank char'
                 },
                 {
                     'index': 7,
                     'separator': ';',
-                    'quote_mandatory': False,
                     'pattern': 'No blank char'
                 },
                 {
                     'index': 10,
                     'separator': ';',
-                    'quote_mandatory': False,
                     'pattern': 'No blank char'
                 },
                 {
                     'index': 11,
                     'separator': ';',
-                    'quote_mandatory': False,
                     'pattern': 'No blank char'
                 },
             ])

@@ -80,12 +80,14 @@ class ClinicalVariantsImporter(BaseImporter):
                                   {
                                       'index': 4,
                                       'separator': ',',
-                                      'pattern': 'No blank char'
+                                      'pattern': 'No blank char',
+                                      'known_values': self.get_names('chemicals', 'drugs')
                                   },
                                   {
                                       'index': 5,
                                       'separator': ',',
-                                      'pattern': 'No blank char'
+                                      'pattern': 'No blank char',
+                                      'known_values': self.get_names('phenotypes')
                                   }
                               ])
 

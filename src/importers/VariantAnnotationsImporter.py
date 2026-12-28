@@ -230,7 +230,8 @@ class VariantAnnotationsImporter(BaseImporter):
                                   {
                                       'index': 3,
                                       'separator': ', ',
-                                      'pattern': 'No blank char'
+                                      'pattern': 'No blank char',
+                                      'known_values': self.get_names('chemicals', 'drugs')
                                   },
                                   {
                                       'index': 5,
@@ -506,7 +507,8 @@ class VariantAnnotationsImporter(BaseImporter):
                                   {
                                       'index': 3,
                                       'separator': ', ',
-                                      'pattern': 'No blank char'
+                                      'pattern': 'No blank char',
+                                      'known_values': self.get_names('chemicals', 'drugs')
                                   },
                                   {
                                       'index': 5,
@@ -746,7 +748,8 @@ class VariantAnnotationsImporter(BaseImporter):
                                   {
                                       'index': 3,
                                       'separator': ', ',
-                                      'pattern': 'No blank char'
+                                      'pattern': 'No blank char',
+                                      'known_values': self.get_names('chemicals', 'drugs')
                                   },
                                   {
                                       'index': 5,

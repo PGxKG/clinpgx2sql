@@ -99,7 +99,7 @@ class TSVParser:
                     temp = field[i]
 
                     if len(temp) != 0:
-                        while temp[0] == '"' and temp[-1] == '"':
+                        while len(temp) > 1 and temp[0] == '"' and temp[-1] == '"':
                             temp = temp[1:-1]
 
                         field[i] = temp

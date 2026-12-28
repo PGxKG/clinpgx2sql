@@ -33,6 +33,9 @@ class TSVParserTest(unittest.TestCase):
     def test_empty_field(self):
         self.assertEqual([""], self.parse_field("", ", ", {"warfarin"}))
 
+    def test_empty_quoted_name(self):
+        self.assertEqual([""], self.parse_field('""""""', ", "))
+
     def test_quoted_names_with_separator(self):
         self.assertEqual(["Ace Inhibitors, Plain", "warfarin"],
                          self.parse_field('"""Ace Inhibitors, Plain"", ""warfarin"""', ", "))

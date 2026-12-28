@@ -77,7 +77,7 @@ class AutomatedAnnotationsImporter(BaseImporter):
 
                             except sqlite3.IntegrityError as e:
                                 logging.error("An error occurred while importing data into automated_annotations_genes "
-                                              "(" + str(e) + "). Faulty statement wasn't performed. (" + row_count
+                                              "(" + str(e) + "). Faulty statement wasn't performed. (" + str(row_count)
                                               + " / " + gene_id + ")")
                                 error_count += 1
 

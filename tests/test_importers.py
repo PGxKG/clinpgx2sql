@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 
+from importers.AutomatedAnnotationsImporter import AutomatedAnnotationsImporter
 from importers.ClinicalVariantsImporter import ClinicalVariantsImporter
 from importers.VariantAnnotationsImporter import VariantAnnotationsImporter
 
@@ -89,6 +90,15 @@ class ImportersTest(unittest.TestCase):
         for table in ["var_pheno_annotations_drugs", "var_drug_annotations_drugs", "var_fa_annotations_drugs"]:
             with self.subTest(table=table):
                 self.assertEqual([("Ace Inhibitors, Plain",)], self.query("SELECT drug FROM " + table))
+
+    def test_automated_annotations_duplicate_gene(self):
+        row = [""] * 17
+        row[7] = "PA1,PA1"
+        path = self.write_tsv("automated_annotations.tsv", [["header"] * 17, row])
+
+        self.run_import(AutomatedAnnotationsImporter, path)
+
+        self.assertEqual([("PA1",)], self.query("SELECT gene_pharmgkb_id FROM automated_annotations_genes"))
 
     def test_critical_error_is_raised(self):
         # The chemicals, drugs and phenotypes tables have not been imported

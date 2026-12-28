@@ -29,6 +29,8 @@ class TSVParser:
                            - 'Source:ID' uses the SourceIDReferenceParser class
                            - 'Name (ID)' uses the NameIDReferenceParser class
                            - 'No blank char' uses the StartsNoBlankChar class
+                - known_values (optional): set of values that must not be split, even if they contain the separator
+                  (e.g., 'Ace Inhibitors, Plain'). ClinPGx does not always quote such values
         """
         self.file = open(file_path, 'r', encoding='utf-8')
         csv.field_size_limit(sys.maxsize)
@@ -58,6 +60,11 @@ class TSVParser:
             if field_info['index'] < len(return_value):
                 field = return_value[field_info['index']]
                 field = field.split(field_info['separator'])
+
+                # Regroup known values that have been split by error (with a separator in them)
+                if field_info.get('known_values'):
+                    field = TSVParser.__regroup_known_values(field, field_info['separator'],
+                                                             field_info['known_values'])
 
                 # Regroup inside-fields that have been split by error (with a separator in them)
                 i = 0
@@ -128,7 +135,7 @@ class TSVParser:
                                 if parser.match_pattern(f):
                                     # For ExternalReference and PharmGKBObjectReference, the longer, the better
                                     # For StarsNoBlankChar, the shorter, the better
-                                    if best_offset == 0 or parser != StartsNoBlankChar:
+                                    if best_offset == 0 or parser is not StartsNoBlankChar:
                                         best_offset = offset
 
                             for j in range(0, best_offset):
@@ -138,6 +145,28 @@ class TSVParser:
                         i += 1
 
                 return_value[field_info['index']] = field
+
+        return return_value
+
+    @staticmethod
+    def __regroup_known_values(field, separator, known_values):
+        """
+            Regroups consecutive elements that form a known value once joined. The longest known value is preferred
+            :param field: array of elements resulting from the split of a multivalued field
+            :param separator: separator used to split the field
+            :param known_values: set of known values
+            :return: the array of elements with known values regrouped, other elements being left unchanged
+        """
+        return_value = []
+
+        i = 0
+        while i < len(field):
+            end = len(field)
+            while end > i + 1 and separator.join(field[i:end]) not in known_values:
+                end -= 1
+
+            return_value.append(separator.join(field[i:end]))
+            i = end
 
         return return_value
 

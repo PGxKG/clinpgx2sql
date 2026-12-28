@@ -1,6 +1,6 @@
 .DEFAULT_GOAL := help
 
-.PHONY: bash build clean_output help run
+.PHONY: bash build clean_output help run test
 
 OS=$(shell uname -s)
 
@@ -36,3 +36,6 @@ clean_output: ## Remove output DB and log files
 
 run: ## Run the Docker image
 	@docker run --rm $(MAPUSER) -v ${PWD}/data:/data $(INAME):$(VERSION) --basedir /data --configuration /data/conf.json.example --database /data/clinpgx.db --logfile /data/clinpgx2sql.log
+
+test: ## Run the tests (without Docker)
+	@python -m unittest discover -s tests -t .

@@ -64,6 +64,10 @@ The ``data`` subdirectory of the current directory is shared with the Docker con
 the JSON configuration file is in this directory. ``/data`` is the base directory for all paths in the JSON 
 configuration file. The output database and the logfile will be stored in this directory.
 
+## Tests
+
+The tests can be executed from the root of the repository with ``make test`` (without Docker).
+
 ## Import procedure -- summary
 
 The import procedure takes as input the TSV files from ClinPGx and builds a SQLite database whose schema is depicted in 

@@ -87,3 +87,14 @@ See [documentation/import.md](documentation/import.md) for more details.
 * Patrice Ringot
 * Graziella Husson
 * Melvin Moreau
+
+## Acknowledgments
+
+PGxKG was originally supported by the *PractiKPharma* project (http://practikpharma.loria.fr/),
+funded by the French National Research Agency (ANR) under grant ANR-15-CE23-0028.
+It is now maintained by permanent members of the Inria [WIMMICS](https://team.inria.fr/wimmics/)
+and [HeKA](https://team.inria.fr/heka/) teams.
+
+[Pierre Monnin](https://pmonnin.github.io) is supported by the French government through the France 2030
+investment plan managed by the National Research Agency (ANR), as part of the Initiative of Excellence
+Université Côte d'Azur under reference number ANR-15-IDEX-01.

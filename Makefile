@@ -19,7 +19,7 @@ else
 INTERACTIVE=
 endif
 
-INAME=clinpgx2sql
+INAME=ghcr.io/pgxkg/clinpgx2sql
 VERSION=latest
 
 bash: ## Start interactive mode with the Docker container

@@ -53,12 +53,14 @@ where:
 
 ## Execution (in Docker)
 
-The Docker image must be built first, and can then be run. The provided Makefile has a target for each step:
+The Docker image is available in the [GitHub container registry](https://github.com/PGxKG/clinpgx2sql/pkgs/container/clinpgx2sql). 
+It can be run with the provided Makefile, which downloads it if needed:
 
 ```bash
-make build  # Builds the Docker image clinpgx2sql:latest
 make run    # Runs the image on data/conf.json.example, and outputs data/clinpgx.db and data/clinpgx2sql.log
 ```
+
+To use your own version of the code, build the image first with ``make build``.
 
 The ``data`` subdirectory of the current directory is shared with the Docker container as ``/data``. It is expected that 
 the JSON configuration file is in this directory. ``/data`` is the base directory for all paths in the JSON 

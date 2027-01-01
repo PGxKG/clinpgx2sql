@@ -11,19 +11,11 @@ else
 MAPUSER=
 endif
 
-# Shared paths between host and container must be windows path when running Docker under Cygwin
-# winpty must be executed as a prefix for a docker run interactive session under Cygwin
-ifeq ($(OS),CYGWIN_NT-10.0)
-INTERACTIVE=winpty
-else
-INTERACTIVE=
-endif
-
 INAME=ghcr.io/pgxkg/clinpgx2sql
 VERSION=latest
 
 bash: ## Start interactive mode with the Docker container
-	@$(INTERACTIVE) docker run -it --rm --entrypoint=bash $(INAME):$(VERSION)
+	@docker run -it --rm --entrypoint=bash $(INAME):$(VERSION)
 
 build: ## Build the clinpgx2sql Docker image
 	@docker build -t $(INAME):$(VERSION) .

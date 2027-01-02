@@ -19,7 +19,8 @@ Some fields of the TSV files are purposely not imported in the database as their
 | imported              | imported | imported      | imported    | imported       | imported | imported         | imported | imported | imported         | imported            | imported                  | imported                 | imported      | imported  | imported                 | imported                      | imported                    | imported                         | imported              | 🛑 skipped         | 🛑 skipped      | 🛑 skipped                   | imported             | imported                       | imported                        |
 
 Skipped fields can be retrieved from the ``cross-references`` or ``external vocabulary`` fields.
-``n/a`` values of ``VIP Count`` are imported as 0.
+``n/a`` values of ``VIP Count``, and empty values of ``Label Has Dosing Info`` and ``FDA Label has Prescribing Info`` 
+are imported as ``NULL``.
 
 ## Summary Annotations
 
@@ -81,7 +82,8 @@ Skipped fields can be retrieved from the ``cross-references`` or ``external voca
 | imported              | imported | imported      | imported    | imported       | imported | imported         | imported | imported | imported         | imported            | imported                  | imported                 | imported      | imported  | imported                 | imported                      | imported                    | imported                         | imported              | 🛑 skipped         | 🛑 skipped      | 🛑 skipped                   | imported             | imported                       | imported                        |
 
 Skipped fields can be retrieved from the ``cross-references`` or ``external vocabulary`` fields.
-``n/a`` values of ``VIP Count`` are imported as 0.
+``n/a`` values of ``VIP Count``, and empty values of ``Label Has Dosing Info`` and ``FDA Label has Prescribing Info`` 
+are imported as ``NULL``.
 
 ## Genes
 

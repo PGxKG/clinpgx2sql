@@ -150,13 +150,13 @@ class ChemicalsImporter(BaseImporter):
                             row[11],
                             row[12],
                             row[13],
-                            0 if row[14] == "n/a" else int(row[14]),
+                            None if row[14] == "n/a" else int(row[14]),
                             row[16],
                             row[17],
                             row[18],
-                            row[19] == 'Label Has Dosing Info',
+                            True if row[19] == 'Label Has Dosing Info' else None,
                             row[23],
-                            row[24] == 'Yes',
+                            {'Yes': True, 'No': False}.get(row[24]),
                             row[25]
                         )
                     )

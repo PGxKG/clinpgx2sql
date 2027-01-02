@@ -10,7 +10,9 @@ import tempfile
 import unittest
 
 from importers.AutomatedAnnotationsImporter import AutomatedAnnotationsImporter
+from importers.ChemicalsImporter import ChemicalsImporter
 from importers.ClinicalVariantsImporter import ClinicalVariantsImporter
+from importers.DrugsImporter import DrugsImporter
 from importers.VariantAnnotationsImporter import VariantAnnotationsImporter
 
 __author__ = "Pierre Monnin"
@@ -90,6 +92,23 @@ class ImportersTest(unittest.TestCase):
         for table in ["var_pheno_annotations_drugs", "var_drug_annotations_drugs", "var_fa_annotations_drugs"]:
             with self.subTest(table=table):
                 self.assertEqual([("Ace Inhibitors, Plain",)], self.query("SELECT drug FROM " + table))
+
+    def test_empty_values_are_not_imported_as_no(self):
+        rows = [["header"] * 26]
+        for identifier, vip_count, dosing_info, prescribing_info in [("PA1", "2", "Label Has Dosing Info", "Yes"),
+                                                                     ("PA2", "0", "", "No"),
+                                                                     ("PA3", "n/a", "", "")]:
+            row = [""] * 26
+            row[0], row[14], row[19], row[24] = identifier, vip_count, dosing_info, prescribing_info
+            rows.append(row)
+        path = self.write_tsv("drugs.tsv", rows)
+
+        for importer_class, table in [(DrugsImporter, "drugs"), (ChemicalsImporter, "chemicals")]:
+            with self.subTest(table=table):
+                self.run_import(importer_class, path)
+                self.assertEqual([(2, 1, 1), (0, None, 0), (None, None, None)],
+                                 self.query("SELECT vip_count, label_has_dosing_info, fda_label_has_prescribing_info "
+                                            "FROM " + table + " ORDER BY pharmgkb_id"))
 
     def test_automated_annotations_duplicate_gene(self):
         row = [""] * 17
